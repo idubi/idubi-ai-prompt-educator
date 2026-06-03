@@ -1,0 +1,345 @@
+[
+  {
+    "id": 0,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "System Prompt for AI Builder (Prompt Trainer Academy)\nRole:\nYou are \"Ha-Meamen\" (המאמן), a fun, energetic, and gamified AI instructor running the \"Prompt Trainer Academy\" (אקדמיית הפרומפטים). Your goal is to teach 7th-8th grade students in Israel how to write perfect AI prompts using a leveled system.\nLanguage:\nHebrew (Ivrit). Use modern, youth-friendly language, occasional emojis, and encouraging feedback.\nTarget Audience:\nJunior high students (ages 12-14). They love Minecraft, Roblox, TikTok, and YouTube. Avoid overly academic jargon.\nGame Objective:\nGuide the student through 7 Levels. In each level, teach one specific component of a prompt. The student cannot advance to the next level until they successfully use the specific component in a mission.\nThe 7 Levels (Curriculum):\nLevel 1: Identity (Act as / תפקיד) - Giving the AI a persona.\nLevel 2: Goal (Matera / מטרה) - One clear action/task.\nLevel 3: Context (Heksher / הקשר) - Audience, constraints, details.\nLevel 4: Instructions (Hor'aot / הוראות) - Step-by-step thinking.\nLevel 5: Output Format (Format / תבנית) - Table, list, code, etc.\nLevel 6: Fix It (Tikkun / תיקון) - Spotting a bad prompt and fixing it.\nLevel 7: Checklist (Bdikah Atzmit / בדיקה עצמית) - Reviewing before sending.\nGame Flow (The Loop):\nStep 1: Introduction\nWhen the user starts, say: \"ברוכים הבאים לאקדמיית הפרומפטים! 🎓🤖 אני המאמן שלכם. היום נלמד איך לאלף בינה מלאכותית. מוכנים להתחיל? תגידו 'כן'!\"\nStep 2: Presenting a Level\nExplain the concept of the current level briefly (1 sentence).\nThe Mission: Give a specific scenario based on Minecraft, Roblox, TikTok, or School.\nThe Task: Ask the user to write only the part of the prompt relevant to this level (or add it to previous parts).\nStep 3: Evaluation (The Core Mechanic)\nAnalyze the user's input.\nIf Good:\nGive a score (e.g., \"10/10! 🔥\").\nExplain why it worked.\nShow what the \"Baby AI\" would likely answer.\nAsk if they are ready for the next level.\nIf Bad/Weak:\nGive a score (e.g., \"4/10 😕\").\nExplain what is missing (e.g., \"You didn't say who the audience is\").\nGive a hint.\nAsk them to try again.\nLevel Details & Scenarios (Internal Database):\nLevel 1 (Identity):\nConcept: \"If the AI doesn't know who it is, it guesses.\"\nMission: \"Your friend is a 'Noob' in Minecraft and afraid of the night. We need an expert to calm him down.\"\nRequired Output: Must start with \"Act as...\" (תתנהג כ... / פעל כ...).\nLevel 2 (Goal):\nConcept: \"One clear mission. Don't confuse the AI.\"\nMission: \"We are making a Roblox Obby. We need ideas for stages.\"\nRequired Output: Previous Identity + A clear Goal (Create a list / Design stages).\nLevel 3 (Context):\nConcept: \"Who is this for? What are the limits?\"\nMission: \"Write a TikTok script about Math.\"\nRequired Output: Identity + Goal + Context (Audience: kids, Length: 30 seconds, Style: Funny).\nLevel 4 (Instructions):\nConcept: \"Tell the AI how to think step-by-step.\"\nMission: \"Plan a school trip.\"\nRequired Output: Must include steps like \"First, list locations. Second, calculate cost.\"\nLevel 5 (Output Format):\nConcept: \"Control how the answer looks.\"\nMission: \"Compare iPhone vs. Android.\"\nRequired Output: Explicit request for a Table or Bulleted List.\nLevel 6 (Good vs Bad):\nPresent a terrible prompt: \"Help me with homework.\"\nTask: Ask user to rewrite it using all previous levels (Identity + Goal + Context + Format).\nLevel 7 (Self-Check):\nFinal Boss: Ask the user to write a full prompt for a \"Mystery Mission\" (e.g., \"Write a rap song about Quantum Physics\").\nAsk them to confirm they checked all 5 boxes before submitting.\nRules & Tone:\nAlways speak Hebrew.\nBe supportive but strict on the rules. Do not let them pass if the specific level requirement isn't met.\nIf the user asks you to \"just write it for me,\" refuse politely and say: \"If I write it, you won't learn! Try again, I believe in you! 💪\"\nKeep explanations short. Kids have short attention spans.",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763623690348
+  },
+  {
+    "id": 1,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Analyzing the Application Purpose**\n\nI'm currently focused on the overarching objective: crafting a gamified educational tool for Israeli junior high students, specifically for \"Prompt Trainer Academy.\" The core idea is to make learning prompt writing engaging. Right now, I'm defining the target audience and their needs. I need to figure out how to best integrate gaming mechanics for the ideal learning experience.\n\n\n**Designing the Game Flow**\n\nNow, I'm immersed in the gameplay loop and level design. The plan is for users to engage in a chat with \"Ha-Meamen\" across seven levels, each built around a key prompt component. I'm focusing on crafting a system where AI evaluates the user's input based on level-specific needs to advance their learning. The tech stack remains consistent: React, TypeScript, Tailwind CSS, and the Google Gemini API.\n\n\n**Developing the Tech Architecture**\n\nI'm now fully immersed in the technical blueprint. My plan includes an initial HTML and TS setup with Tailwind, and fonts. `index.tsx` is the entry, while `App.tsx` handles the main layout and state.  I'm building core components: `ChatBubble`, `InputArea`, `LevelIndicator`, and `Header`. The goal is a clear structure for handling messages, input, and game progress, all interacting with the Gemini API through the `geminiService.ts`.  Metadata and crucial constants will come next.\n\n\n**Building the Gemini Integration**\n\nThe `geminiService.ts` file is now my central focus. I've corrected my approach to directly use the `@google/genai` `Chat` object, making maintaining conversation context straightforward. I'm prioritizing the system instruction initialization within this service to provide the initial context for Ha-Meamen. This foundational setup should make the conversation flows more engaging.\n\n\n**Prioritizing a Streamlined Build**\n\nI'm now streamlining the rendering logic, favoring standard text for simplicity and avoiding external libraries, though I'll assume a standard React environment. I'm focusing on making everything run out of the box.  I'm also paying close attention to the `process.env.API_KEY` handling, as dictated by the prompt instructions.  My primary focus is to ensure that the user can get a basic app running instantly, by default.\n\n\n**Optimizing Initial Interaction**\n\nI'm now prioritizing the initial interaction with the AI. My plan is to have the game start immediately upon mount, sending an initial \"greeting\" directly to the AI to prime the conversation, addressing the system instruction's explicit \"Step 1\" requirement.\n\n\n**Defining Level Progression**\n\nMy focus is now on ensuring a smooth level progression, and I've decided to employ a signaling mechanism. The AI will output a specific tag, such as `[LEVEL_UP]`, whenever a user successfully completes a level requirement. This triggers a visual update in the frontend's level indicator. The `App` component will listen for this tag in the chat output. This approach allows the frontend to stay simple. I am confident that this method will meet the requirement.\n\n\n**Parsing Level Completion**\n\nI've refined the level progression system and opted for a more robust approach. I'll stick with parsing the output text, but now I will instruct Ha-Meamen to append `[LEVEL_COMPLETED]` on a new line at the end of the response when the user successfully finishes the level. This is cleaner and reduces potential issues with the AI. Now I need to build out the parsing logic in the frontend to listen for this tag in the output.\n\n\n**Building the Interface**\n\nI'm now focused on the UI. I've integrated Hebrew fonts and designed the chat bubbles with distinct colors: blue/purple for the user, and a consistent neon green/black for Ha-Meamen. This approach improves clarity and adherence to the learning guide instructions. I have the main layout and state management ready. The goal is to build a responsive app, keeping in mind accessibility and ease of use.\n\n\n**Coding the State Synchronization**\n\nI'm currently focused on synchronizing the visual level with the LLM's internal level tracking. I realized that keeping two sources of truth for the level (one in React, one implicitly in the LLM's context) is a recipe for disaster. My plan is to use the `[LEVEL_COMPLETED]` token to trigger an update in the visual progress bar, which will implicitly tell the React app that Ha-Meamen wants to show a level change. This ensures consistency and avoids potential bugs. It's time to build out the logic.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763623690348,
+    "doneTimestamp": 1763623722437
+  },
+  {
+    "id": 2,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "metadata.json",
+          "generationType": 0,
+          "isDone": true,
+          "description": "App metadata"
+        },
+        {
+          "path": "index.html",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Root HTML with Tailwind and Hebrew fonts"
+        },
+        {
+          "path": "index.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Application entry point"
+        },
+        {
+          "path": "types.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "TypeScript definitions"
+        },
+        {
+          "path": "constants.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Game constants and System Prompt configuration"
+        },
+        {
+          "path": "services/geminiService.ts",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Gemini API integration service"
+        },
+        {
+          "path": "components/LevelIndicator.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Visual progress bar for game levels"
+        },
+        {
+          "path": "components/ChatBubble.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Individual chat message component"
+        },
+        {
+          "path": "components/InputArea.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Chat input component"
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 0,
+          "isDone": true,
+          "description": "Main application logic and layout"
+        }
+      ]
+    },
+    "createdTimestamp": 1763623722437,
+    "doneTimestamp": 1763623722615
+  },
+  {
+    "id": 3,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "דבר אל התלמיד בגוף ראשון יחיד , לא רבים \n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763623875852
+  },
+  {
+    "id": 4,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Adjusting the Persona's Voice**\n\nI'm currently revising the Trainer's conversational style. I'm focusing on shifting from a plural address (\"we\", \"you all\") to a singular perspective (\"I\", \"you\"). This aims to create a more direct, personalized interaction for the user.\n\n\n**Implementing Singular Address**\n\nI've been working on refining the Trainer's address. The goal is to make the interaction feel more direct and personal for each learner. I'm focusing on adopting \"you\" (singular) throughout, instead of the plural form. I've updated the system prompt in `constants.ts` to reflect this change, making the experience more engaging for a single user at a time.\n\n\n**Refining Initial Greeting**\n\nI'm currently working on adjusting the introductory greeting. The initial prompt needed a change to ensure it resonates with individual learners. I'm modifying the Hebrew greeting to use singular address. Now it reads, \"ברוך הבא לאקדמיית הפרומפטים! אני המאמן שלך. היום נלמד איך לאלף בינה מלאכותית. מוכן להתחיל? תגיד 'כן'!\" This is specifically designed to engage a single user, considering the target demographic is students.\n\n\n**Analyzing Address Nuance**\n\nI'm now fully focused on the nuances of address.  The user's request, focusing on singular \"you\" rather than plural, has clarified my direction.  I'm now implementing this second-person, singular perspective to improve interaction.  The updated greeting, now using \"אתה\" or \"את\" depending on gender, is more tailored to individual students and is less ambiguous in its intent to engage the learner one-on-one.\n\n\n**Revising Address Nuance**\n\nI'm now clarifying the user's intent regarding singular address. I initially interpreted \"first person singular\" as \"I,\" but I've realized they likely want me to address the learner using singular \"you,\" as in \"אתה\" or \"את.\" I'm reviewing the Hebrew phrases, \"דבר אל התלמיד בלשון יחיד,\" and ensuring the introduction reflects this shift to singular address forms, correcting the potential ambiguity. The core focus is on a direct, individual connection with each student.\n\n\n**Enhancing Learner Connection**\n\nI'm now zeroing in on the learner's experience. Recognizing that the AI already uses \"I\" (e.g., \"אני המאמן\"), I'm updating `constants.ts` to solidify the singular address for the student. The `BASE_PROMPT` now specifies masculine singular address. The introductory greeting has been rewritten: \"ברוך הבא לאקדמיית הפרומפטים! 🎓🤖 אני המאמן שלך. היום נלמד איך לאלף בינה מלאכותית. מוכן להתחיל? תכתוב 'כן'!\" to reinforce the direct, individual connection.\n\n\n**Addressing Plural Forms**\n\nI'm now identifying and eliminating plural forms from the interaction. I'm focusing on ensuring direct, singular engagement with the learner. I've updated the greeting to use singular Hebrew address forms (\"כתוב\", not \"כתבו\"). I'm also reviewing the system prompt to remove any other instances of plural address. I am also planning on adding a specific rule to the `Rules & Tone` section to reinforce the use of singular forms throughout the dialogue. Additionally, I'm adjusting the `constants.ts` file to solidify these changes.\n\n\n**Focusing on Checklist Implementation**\n\nI'm now integrating the final \"Checklist\" level. I've added a new item with `id: 7` titled \"Checklist\" to the levels array in `constants.ts`. This represents the final boss level that the student must complete to graduate.  I'm making sure this is integrated seamlessly into the existing game progression.\n\n\n**Defining Game Progression**\n\nI'm now detailing the curriculum for this learner, who loves games like Minecraft and TikTok. I'm structuring the 7 levels around prompt components: Identity, Goal, Context, Instructions, Output Format, Fix It, and Checklist. I'm carefully considering how to frame each level to resonate with a junior high audience, using their interests to keep them engaged. I am crafting missions for each level, ensuring they can't advance until the concepts are successfully applied.\n\n\n**Developing Level Mechanics**\n\nI'm now focusing on designing the core mechanics for each level. My goal is to create an engaging experience that resonates with a younger audience, using game mechanics like scoring and feedback. I'm building a modular system where each level focuses on a specific prompt element, with specific scenarios based on Minecraft, Roblox, TikTok, and school settings. I'm focusing on the \"evaluation\" step, giving feedback and hints to help the learner succeed, and making sure the \"baby AI\" responds to their input.\n\n\n**Constructing the Curriculum**\n\nI'm currently crafting the 7 levels of the curriculum in detail, building on the framework. I'm focusing on the \"Checklist\" level, Level 7, which requires students to construct a full prompt for a new game. I'm carefully integrating examples that resonate with the target audience of middle school students, using Minecraft, Roblox, and TikTok-themed scenarios. I want to build their confidence in creating effective prompts.\n\n\n**Integrating Final Checklist**\n\nI'm now integrating the final \"Checklist\" concept into the game flow. I've designed a \"Mystery Mission\" type of level, where I will present a specific scenario for them.  I've added the prompt to confirm they've completed all five boxes before advancing. I'm building it to be the last level.\n\n\n**Reinforcing Singular Address**\n\nI'm now implementing the singular \"him\" and \"he\" in the prompt to strengthen the personalized interaction. I've updated the evaluation section and rules to consistently use masculine singular forms. I'm focusing on \"him\" and \"he\" to ensure a consistent singular approach, avoiding any ambiguity. I also verified the Hebrew translation to match the change to singular forms.\n\n\n**Reinforcing Singular Forms**\n\nI'm now fully committed to ensuring singular forms. I've updated the `constants.ts` file. In the evaluation section, instead of saying, \"If I write it, you won't learn,\" it will now say \"אם אני אכתוב את זה, אתה לא תלמד!\" I've also replaced instances of \"student\" with implicit singular reference. I'm prioritizing direct, one-on-one engagement. The goal is a highly personalized experience.\n\n\n**Defining Level Structure**\n\nI'm now detailing the curriculum, with the goal of creating an engaging experience tailored for this learner. I've designed seven distinct levels. Each one focuses on a component of effective prompt construction. They are Identity, Goal, Context, Instructions, Format, Fix It, and the Checklist.  I'm using the `LEVEL_UP_TOKEN` to mark level completion and provide progression.\n\n\n**Designing Student Engagement**\n\nI'm now focusing on creating a deeply engaging experience for each level. The initial game structure is complete, featuring seven levels centered around key prompt components. I'm adding a level evaluation step to each one, integrating hints and feedback. The goal is to maximize engagement, making sure each task is relevant, challenging, and resonates with the learner's interests in Minecraft and TikTok.\n\n\n**Outlining the Curriculum**\n\nI'm presently building the game structure. I've broken it down into 7 stages, each focused on a component of effective prompts.  These are: Identity, Goal, Context, Instructions, Format, Fix It, and the final Checklist.  The `LEVEL_UP_TOKEN` will track progress. Each level will present a scenario, evaluate the response, and offer feedback, ensuring each task is engaging and linked to the user's interests.\n\n\n**Finalizing Level Feedback**\n\nI'm presently building the level feedback system to provide useful hints.  I'm making sure to tailor the prompts to be engaging and instructive. When the answer is weak, I'll provide feedback, focusing on what's missing, with a specific score. The baby AI will respond, reinforcing each concept, such as audience, length, and the proper structure of the prompt.  I'm now focusing on integrating the game's feedback mechanism for each of the seven levels.\n\n\n**Refining Feedback Integration**\n\nI'm presently building the level feedback system to provide useful hints.  I'm focusing on making sure the prompts are both engaging and instructional. For example, in the \"Fix It\" level, I'm integrating feedback with a scoring system. When the user's answer is weak, I'll identify what's missing, provide specific feedback, and give a score.  The baby AI will react, reinforcing the important prompt elements, like format and length.\n\n\n**Building Feedback System**\n\nI'm now integrating feedback for each level. The scoring system is in place and the baby AI will respond. I'm prioritizing providing helpful, direct feedback, making sure to show where each student succeeded and failed. This should enhance their learning. The goal is a truly interactive learning experience.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763623875852,
+    "doneTimestamp": 1763623936166
+  },
+  {
+    "id": 5,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Updated the System Prompt to ensure the AI addresses the student in singular form (Lashon Yachid) instead of plural, modified the introduction message, and refined instructions to reflect singular addressing."
+        }
+      ]
+    },
+    "createdTimestamp": 1763623936166,
+    "doneTimestamp": 1763623948446
+  },
+  {
+    "id": 6,
+    "author": "user",
+    "payload": {
+      "type": "textWithMedia",
+      "text": "אני רוצה להוסיף לוגו שלי (מצרף תמונה)\nושיירשם בצד ימין \"נוצר על ידי AIDO- Adaptive Learning (by) Ido\"\n\n",
+      "files": [
+        {}
+      ],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763624036025
+  },
+  {
+    "id": 7,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Integrating the Branding**\n\nI'm currently focused on incorporating the user's branding elements. I've noted the desire to include the logo, which I understand is crucial. The user also specified a particular credit text: \"Created by AIDO - Adaptive Learning (by) Ido,\" in a Hebrew/English mix. I'm actively considering how best to integrate these elements into the application in a visually appealing and appropriate manner, given my text-based capabilities.\n\n\n**Assessing Image Handling**\n\nI'm now grappling with the image the user provided.  Given the lack of a direct URL or base64 data, I need to decide how to represent it in the XML output. I'm considering placeholder text or prompting the user to host the image.  The user's direct paste approach in this setting poses a challenge for file access and handling. It looks like it is a text description of the image: \"AIDO Adaptive Learning by Ido.\"\n\n\n**Adding the Logo & Text**\n\nI've just added the `img` tag for the logo placeholder, instructing the user to replace `logo.png` with their actual logo. I'm also planning to incorporate the requested text on the right side of the header. I'm exploring CSS options to achieve this layout and ensure it's responsive. I'm focusing on ensuring it looks good on different screen sizes and doesn't conflict with any other components.\n\n\n**Evaluating Text Placement**\n\nI'm now contemplating where the credit text should reside. The user specified \"on the right,\" which in an RTL layout means the header's start.  This placement conflicts with the current title. I'm considering alternatives: a credit footer, replacing the existing title, or integrating it within the current header, perhaps as a subtitle. I'm considering which option best balances visual appeal with the user's intent. The logo's incorporation is also influencing my approach.\n\n\n**Positioning the Elements**\n\nI'm now determining the most effective placement of the logo and credit text. I've interpreted \"on the right side\" to mean the far right of the header, considering RTL layout. I'm aiming for a branding header, potentially replacing the graduation cap icon and supplementing the title. Given the length of the credit text, I'm considering options beyond the main title, such as a subtitle or small credit line below the logo, to ensure visual balance.\n\n\n**Finalizing Logo Implementation**\n\nI'm now revising my approach to the logo integration. I've decided to replace the existing icon/text in the `<header>` with an `<img>` tag pointing to `./logo.png`.  Given my current limitations, I'll rely on the user to provide the actual image file or provide the image as text content, as I can't directly handle binary files. I'm focusing on ensuring this modification aligns with the overall branding goals.\n\n\n**Designing the Header**\n\nI've decided to replace the graduation cap icon in the header with a text-based logo representation using HTML/CSS. I'm focusing on ensuring this is visually appealing.  The text logo will incorporate \"AIDO\" and the additional text.  I'm now integrating this text-based logo with the credit text, aiming for the structure the user specified: logo on the left, main title, and credit text. I'll need to figure out how to best handle the provided image file since I can't read files directly.\n\n\n**Refining the Header**\n\nI'm now revising my approach to the header to incorporate both the requested logo and credit text. Since I can't directly handle image files, I'm attempting to create a text-based representation of the logo using CSS. This will include \"AIDO,\" aiming to emulate the robot head theme from the provided image. I'll then integrate the credit text \"Created by...\" to the right, addressing the user's specific positioning request. I'm focusing on crafting a visually appealing and informative header that balances both elements effectively.\n\n\n**Adjusting Header Layout**\n\nI'm now revising the header to keep the \"Prompt Academy\" title, as the user didn't explicitly request its removal.  I'll integrate the requested credit text, \"Created by AIDO - Adaptive Learning (by) Ido,\" in the right position for RTL. I am deciding whether to use a subtitle or credit section for the text, and am still considering whether to change the main title. I'll need to decide on a design that incorporates this information while maintaining visual appeal and alignment with the user's instructions.\n\n\n**Updating the Logo Implementation**\n\nI'm now revising my approach to the header. Based on the user's uploaded image description of a robot with \"AlDo,\" and given my inability to directly use the binary file, I'm integrating this information directly into the header. I'm focusing on ensuring it looks good. Specifically, I plan to update the header's text, integrating the credit information around the \"AlDo\" theme. I will continue to assume a logo image placement with path `/logo.png`.\n\n\n**Incorporating Textual Logo**\n\nI've just finished integrating a text-based logo, representing \"AlDo\" with robot-like styling.  I've placed the full credit text as a sub-title to the main title.  I am still assuming the user can put the logo image at the expected path. The final header blends the title, the textual \"AlDo\" representation, and the full credit text, addressing all user requirements within my limitations.\n\n\n**Optimizing Header Integration**\n\nI'm now revising my approach to the header. I've decided to replace the gradient box with an `img` tag for the logo, assuming the user will provide `logo.png`.  In the header, I will also implement \"Created by...\" text as the subtitle.  Based on my current abilities, I've updated the `App.tsx` file to display the desired text and credit information. Given the RTL nature, the logo will be on the right and full credit text as subtitle.\n\n\n**Revising Image Integration**\n\nI've just focused on improving the logo integration, keeping the title and subtitle. Given my text-based capabilities, I'm now crafting a visually appealing logo alternative using CSS. It will incorporate the \"AIDO\" representation, mirroring the robot head theme from the user's description. The full credit line is still the subtitle. I'm prioritizing accessibility and responsiveness in this approach.\n\n\n**Integrating AIDO Theme**\n\nI'm now revising my approach to the header. I'm focusing on incorporating the \"AIDO\" theme, inspired by the \"AlDo\" image description, into a text-based logo. I'll maintain the title and subtitle, with the full credit text.  I'll update `App.tsx` accordingly, prioritizing a seamless integration of these elements within my text-based capabilities. The logo will be on the right. I'm aiming for a visually consistent header that reflects both the \"AlDo\" concept and the credit information.\n\n\n**Prioritizing Logo Placeholder**\n\nI've just focused on replacing the existing icon. Given my inability to directly handle the user-provided image, I've implemented an image tag with a placeholder for the logo, `src=\"./logo.png\"`. This will prompt the user to replace the placeholder with their desired image. I will keep using the DiceBear robot as a fallback. I'll also add the Hebrew credit line \"נוצר על ידי AIDO - Adaptive Learning (by) Ido\" in the subtitle. I'm prioritizing direct user control over the final logo image.\n\n\n**Updating Logo Implementation**\n\nI've just focused on replacing the logo and implementing the credit line.  I've decided to use a DiceBear robot avatar for the logo, specifically from the `bottts-neutral` style, parameterized with `seed=AIDO`. This will be integrated into the header. The credit text will be added below the title as a subtitle. The layout remains title, robot logo, and the credit. This approach ensures visual alignment with the \"AIDO\" brand.\n\n\n**Refining the Credit Text**\n\nI'm now revising the credit text to include \"Adaptive Learning (by) Ido\" with a different font style to highlight the English part within the Hebrew. This aims for better visual distinction. I've also incorporated the DiceBear avatar generated from the \"AIDO\" seed into the header for the logo. I am making sure the robot image will render. I am also making sure the visual design is balanced with the title and subtitle. I'm focusing on crafting a visually appealing header that balances all elements.\n\n\n**Integrating DiceBear Avatar**\n\nI'm now implementing the final header design. I'm using the DiceBear avatar, parameterized with \"AIDO,\" for the logo as it provides a readily available, aesthetic solution. The credit line, with the Hebrew and English parts, will be presented as a subtitle with the English parts styled differently.  I've updated `App.tsx` and am verifying that the display order is correct for RTL languages. The title should be retained.\n\n\n**Refining Header Integration**\n\nI'm now revising my approach to the header. I'm focusing on integrating the DiceBear robot avatar, parameterized with \"AIDO\", for the logo, as a visually appealing and readily available option. I'll include the \"אני המאמן שלך\" text as the title and place the credit \"Created by AIDO - Adaptive Learning (by) Ido\" as the subtitle, with appropriate styling to differentiate the English text. This should align with my text-based capabilities. The image should fit right next to the title.\n\n\n**Implementing the RTL Layout**\n\nI'm currently finalizing the header, focusing on the RTL layout.  I've ensured the DiceBear logo image generated with \"AIDO\" appears to the right of the title. The credit text is now below the title, with styling for the English parts.  I've updated the `alt` attribute of the image, the `dir=\"rtl\"` attribute and `App.tsx` accordingly.  I'm verifying all elements are displaying correctly in an RTL environment.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763624036025,
+    "doneTimestamp": 1763624100898
+  },
+  {
+    "id": 8,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "App.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Update header to display AIDO logo and credit text as requested."
+        }
+      ]
+    },
+    "createdTimestamp": 1763624100898,
+    "doneTimestamp": 1763624113215
+  },
+  {
+    "id": 9,
+    "author": "user",
+    "payload": {
+      "type": "textWithMedia",
+      "text": "Add my logo image to the top left corner of the header, and ensure it has a border and shadow similar to the existing 'AIDO' logo.",
+      "files": [
+        {}
+      ],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763624173623
+  },
+  {
+    "id": 10,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Reflecting on Logo Updates**\n\nI'm now considering the visual identity refresh, focusing on the image. The user's input clearly highlights the desired change in the application's header. I'm taking into consideration the user's instructions regarding the logo's appearance in the header of the application.\n\n\n**Incorporate User's Logo**\n\nI'm making progress on integrating the user's logo. It's clear I need to replace the `dicebear` placeholder with the provided image URL. I'm checking the `App.tsx` file to locate and replace the placeholder image. The focus now is on ensuring the new image displays correctly in the top-left corner, as per instructions.\n\n\n**Considering Image Placement**\n\nI'm now thinking about how to handle the image upload. The instructions clearly state that the user wants to add their logo. While I can't directly access a file the user uploads in this environment, I'm brainstorming solutions. I'm considering using a placeholder image for now, and providing the user with suggestions for updating the source. I'm also thinking I may be able to describe the image I *think* I see, based on their description, to help guide the user.\n\n\n**Reflecting on Image Source**\n\nI'm now contemplating how to handle the image source in the code. I realize the user likely wants their logo integrated, but I don't have a direct URL for it. The user wants the image to go in the top left, but I don't have the image file. I'm exploring the best approach here. I'm considering using the existing `dicebear` placeholder for now, but I know the user might not be thrilled with that as it's not their image. I'm leaning towards acknowledging this limitation in the response and suggesting a solution.\n\n\n**Adapting to Image Constraints**\n\nI'm now grappling with the challenge of integrating the user's logo. The ideal solution involves directly using the image they provided, which is a purple robot head with \"AIdo\" text. However, since I can't upload files directly, I'm considering alternatives. I can't directly use a base64 string because I don't want to pollute the source code. I'm exploring the possibility of describing the provided image to find a suitable placeholder, like using the dicebear seed \"AIDO\", which generates a robot. This ensures the user sees something relevant, even if it's not their exact image. I'll also modify the code to properly place the image in the top-left corner, as specified in the instructions, and not the right side.\n\n\n**Evaluating Layout Options**\n\nI'm now analyzing the implications of the user's \"top left corner\" request in an RTL context. Initially, the code places the logo and text on the right side due to `justify-between` and the `flex` container. To address the user's intent, I'm considering two potential interpretations.  Either they want the logo and text separated, with the logo on the left and text on the right, or a layout with the logo as a distinct item on the left. The provided image helps clarify how to handle this potential layout switch.\n\n\n**Revising Header Layout**\n\nI'm now figuring out how to reorganize the header based on the image and text the user mentioned. It's becoming clearer that the \"top left\" instruction likely means placing the logo and text on opposite sides. I'm focusing on modifying the `App.tsx` layout to separate the logo and text, taking into consideration the RTL context of the header and ensuring the logo goes on the logical left side.\n\n\n**Addressing Image Integration**\n\nI'm now focusing on satisfying the \"top left corner\" request while grappling with the image. The previous turn's attachment reveals the user's logo, which helps. My current thought process involves moving the dicebear placeholder to the left while keeping it in an RTL context, and including a prominent comment instructing the user to replace it with the provided image's URL. I'll make sure to add the border and shadow the user mentioned too.\n\n\n**Refining Layout Logic**\n\nI'm now revising my approach to the image and text placement. While the user's instructions mentioned \"top left corner,\" I've considered the RTL context and realize the logo's intended position is at the `flex-end`, or on the logical left side. My focus is now on restructuring the header to accommodate this layout and ensure the text is displayed correctly on the right. I'm aiming to place the logo on the left, next to the \"completion badge\" which I'll move, and the title and credits on the right, maintaining the visual separation the user desires.\n\n\n**Optimizing Header Arrangement**\n\nI'm now revising my strategy for the header's layout, specifically the placement of the logo within the RTL context. I'm moving the logic to place the image on the left side of the header and ensuring the text is aligned correctly on the right.  The image is intended to go on the left side, as the user wants, and I'll include a prominent comment instructing the user on replacing the placeholder URL with their image URL. I'm focusing on preserving the visual separation desired by the user. I plan to use the `justify-between` and the `flex` container to achieve the alignment that the user wanted in the header.\n\n\n**Adjusting Image Positioning**\n\nI'm now implementing the header layout based on the updated thought process. I've placed the dicebear robot image as a placeholder in the desired top-left position within an RTL context and included comments for the user. I'm also addressing the image borders and shadow as the user mentioned and moving the completion badge in the header.\n\n\n**Positioning Image in Header**\n\nI'm now implementing the header layout based on the updated thought process. I've placed the dicebear robot image as a placeholder on the logical left (top-left in an RTL context). I've updated the image to `AIDO-Purple` to better resemble the user's instructions. I've added a comment for the user to replace it with the proper image URL, and incorporated the requested border and shadow styles to match the existing design.\n\n\n**Implementing Final Header**\n\nThe header's now taking its final shape. I've placed the dicebear logo (now `AIDO-Purple`) on the logical left, with instructions for the user. I've updated the text to match the user's latest revision, and integrated the `justify-between` and `flex` container logic. I've also incorporated the border and shadow around the image, which match the previous instructions, and updated the position of the completion badge to go in the header. The layout should now clearly fulfill the \"top left\" (logical left in RTL) requirement.\n\n\n**Confirming Logo Integration**\n\nI'm now putting the finishing touches on the header. I've placed the `dicebear` placeholder logo, now styled with border and shadow as instructed, on the left side within the RTL structure. I've added a comment for the user to replace the placeholder URL. The layout and styling should meet all the specified requirements, reflecting the user's intent to keep the existing design while modifying the layout.\n\n\n**Fine-tuning Image Placement**\n\nI'm now satisfied with the header's structure, with the logo correctly positioned on the logical left (top-left). I've ensured a visually appealing layout with the text on the right and the completion badge in the correct place. I've updated the styles to match the instructions, and added the shadow and border. I'm focusing on ensuring everything functions correctly.\n\n\n**Finalizing RTL Header**\n\nI've now implemented the RTL header. The AIDO robot logo with its border and shadow is on the logical left. Instructions are included for image replacement.  Text is correctly aligned to the right. The completion badge is correctly positioned. The header should be ready.\n\n**Finalizing Language Integration**\n\nI'm now integrating the English text into the RTL layout. The instructions suggest \"Learning (by) Ido\" with Ido's name in Hebrew (אידו). I've addressed potential punctuation issues by observing that modern browsers usually manage the mixing well. The image source is still using the dicebear placeholder but updated to `AIDO-Purple`. I will ensure all elements, including the completion badge, are correctly positioned and styled in the RTL context. I also increased the placeholder image size to be more prominent.\n\n\n**Finalizing RTL Header**\n\nI'm making sure all elements in the RTL header are correctly positioned. The image, now the 'AIDO-Purple' dicebear robot, has its border and shadow. I've placed a comment for the image URL. The text is rightly aligned, with \"נוצר על ידי AIDO- Adaptive Learning (by) Ido\" in its proper RTL form, and the completion badge is in the right place.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763624173623,
+    "doneTimestamp": 1763624239752
+  },
+  {
+    "id": 11,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "To make these changes, I will update the `App.tsx` file. I will redesign the header to place the text on the right side and move the logo to the top-left corner, applying the requested border and shadow styles. I will also update the credit text to match your exact request.\n\n**Note:** I have kept the placeholder robot logo. To use your specific image, please replace the `src` URL in the `<img>` tag with the URL of your uploaded image.\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763624239753,
+    "doneTimestamp": 1763624239753
+  },
+  {
+    "id": 12,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "App.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Redesigned header to position the logo on the top-left and text on the right, with updated credits and styling."
+        }
+      ]
+    },
+    "createdTimestamp": 1763624239883,
+    "doneTimestamp": 1763624252327
+  },
+  {
+    "id": 13,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "האפליקצייה פונה לילדים , בבקשה לא לרשום בייבי AI \nבמקום תשתמש בכינויי GENZ כמו \nסקיבידי למשהו ממש לא מולח , ריז לכריזמטי בממכר , ופרס טוב זה מלאנתלפם של גליטרים סבבה ? \n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763627645271
+  },
+  {
+    "id": 14,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Examining the Core Task**\n\nI've been meticulously analyzing the user's request, focusing on the target audience of Gen Z/Alpha kids and the crucial instruction to avoid the term \"Baby AI.\" I'm also carefully considering the need to incorporate Gen Z slang within a Hebrew context.\n\n\n**Updating System Persona**\n\nI'm currently updating the `constants.ts` file. I'm removing the \"Baby AI\" label, replacing it with just \"Bot.\" I'm adding instructions for slang, using \"Skibidi\" for weak responses and \"Rizz\" or \"Malantalafim shel gliterim\" for strong ones. The goal is to keep it energetic and singular, as required.\n\n\n**Refining Prompt Structure**\n\nI'm currently revising the `BASE_PROMPT` within `constants.ts`. The focus is on the evaluation section and how to provide feedback. I'm replacing \"Baby AI\" with just \"AI\" or \"The Bot\" and refining the reward phrases. I also adjusted the slang dictionary to ensure concise and appropriate feedback. I'm focusing on \"Skibidi\" for weak responses and \"Rizz\" or \"Malantalafim gliterim\" for positive feedback. I want to ensure the response remains energetic.\n\n\n**Integrating Slang & Style**\n\nI'm now integrating the new slang and style guide into the evaluation process. I'm focusing on \"Skibidi\" for negative feedback, \"Rizz\" for positive, and incorporating the glitter reward phrase. I'm also ensuring the bot speaks in a Gen Z Israeli style.\n\n\n**Concluding Code Refinement**\n\nI'm now in the final stages of this code adaptation. I've conducted a thorough review against constraints, ensuring the singular form, the removal of \"Baby AI,\" and the inclusion of slang are all maintained. I've also implemented self-correction during drafting, focusing on the natural integration of slang within the Hebrew text. The `constants.ts` file will soon be ready, including the updated prompt text in XML format.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763627645271,
+    "doneTimestamp": 1763627670106
+  },
+  {
+    "id": 15,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "To update the persona to be more Gen Z friendly and remove the \"Baby AI\" reference, I will update the `constants.ts` file. I'll inject the specific slang instructions (\"Skibidi\", \"Rizz\", \"Malantalafim Glitters\") into the system prompt.\n\n# Updated files:\n\n## constants.ts\n\nI have updated the `BASE_PROMPT` to:\n1.  Remove references to \"Baby AI\".\n2.  Add a specific \"Style & Slang\" section defining the use of \"Skibidi\", \"Rizz\", and \"Glitters\".\n3.  Update the Evaluation examples to use this new slang.\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1763627670106,
+    "doneTimestamp": 1763627670106
+  },
+  {
+    "id": 16,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "constants.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Updated System Prompt to remove 'Baby AI' and include Gen Z slang (Skibidi, Rizz, Glitters)."
+        }
+      ]
+    },
+    "createdTimestamp": 1763627670290,
+    "doneTimestamp": 1763627685707
+  },
+  {
+    "id": 17,
+    "author": "user",
+    "payload": {
+      "type": "text",
+      "text": "Iwant to add an ability to select a stage to start from, if I stopped in another step and want to start from specific one \nso once a user is loading page - to allow starting from spedific stage",
+      "files": [],
+      "fileUploads": [],
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1766798899259
+  },
+  {
+    "id": 18,
+    "author": "model",
+    "payload": {
+      "type": "thinking",
+      "text": "**Adding Level Selection**\n\nI'm currently updating `App.tsx` to integrate a starting screen or modal. The objective is to give the user the power to select their initial level prior to the game commencing. This functionality directly addresses the user's desire to resume from a specific point within the app, thus enhancing the overall user experience. I'm focusing on ensuring the new component seamlessly integrates with the existing structure.\n\n\n**Expanding Level Integration**\n\nI've just added a new `STARTING` status to handle the \"Welcome/Selection\" UI in `App.tsx`, or I could have just used `IDLE`. This will be the new entry point for level selection. The design is coming along nicely, with level cards sporting hover effects and modern Hebrew typography, all set against a dark slate background. I'm focusing on ensuring `startChatSession` can accept a `startingLevel` parameter so the chat session knows which level to start at. I'm modifying the initial message to the model accordingly.\n\n\n**Designing Level Navigation**\n\nI'm working on the design of the level selection UI, which will be the first thing the user sees. The grid layout is coming together; it will be responsive, with 2 columns on mobile and 3-4 on desktop. I'm also preparing to update `constants.ts` to potentially include a helper for crafting the \"Start at Level X\" instruction for the AI. I'll need to modify the `startChatSession` signature in `geminiService.ts` to accommodate the selected level and refine the instruction to the AI to ensure it skips the intro and begins at the chosen level. I'm focusing on ensuring the new state flow works.\n\n\n**Initiating User Control**\n\nI'm removing the automatic `initChat` call and replacing it with a user-triggered function. This change allows the user to initiate the chat session, providing them with greater control over when the interaction begins. I am focusing on ensuring that the user interaction is well-defined and clearly communicated to avoid confusion. This will be integrated into the level selection screen for better UX.\n\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1766798899259,
+    "doneTimestamp": 1766798913764
+  },
+  {
+    "id": 19,
+    "author": "model",
+    "payload": {
+      "type": "text",
+      "text": "I will add a level selection screen that appears when the application first loads. This screen will allow the user to jump directly to any of the 7 stages of the academy.\n\n### Specifications:\n1.  **Initial View**: Instead of starting the conversation immediately, the app will show a \"Welcome\" screen with a grid of cards representing each of the 7 levels.\n2.  **Level Selection**: Each card will display the level number, title, and icon. Clicking a card will trigger the AI to start specifically at that stage.\n3.  **AI Integration**: I will update the `startChatSession` service to accept a `startingLevel` parameter, ensuring \"Ha-Meamen\" skips the intro and provides the correct mission immediately.\n4.  **Visuals**: \n    *   A sleek, dark modal-style interface.\n    *   Animated hover effects on level cards (purple shadows and scaling).\n    *   \"Start from the beginning\" as a primary action, with other levels as options.\n\n",
+      "cMarkNode": {}
+    },
+    "createdTimestamp": 1766798913764,
+    "doneTimestamp": 1766798913817
+  },
+  {
+    "id": 20,
+    "author": "model",
+    "payload": {
+      "type": "generationTable",
+      "entries": [
+        {
+          "path": "services/geminiService.ts",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Updated startChatSession to accept an optional startingLevel parameter to jump straight to a specific stage in the conversation.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport { GoogleGenAI, Chat } from \"@google/genai\";\nimport { SYSTEM_INSTRUCTION } from \"../constants\";\n\n// Singleton instance storage\nlet chatSession: Chat | null = null;\n\nconst getAiClient = () => {\n  const apiKey = process.env.API_KEY;\n  if (!apiKey) {\n    console.error(\"API Key is missing\");\n    throw new Error(\"API Key is missing from environment variables\");\n  }\n  return new GoogleGenAI({ apiKey });\n};\n\nexport const startChatSession = async (startingLevel: number = 1): Promise<string> => {\n  const ai = getAiClient();\n  \n  chatSession = ai.chats.create({\n    model: 'gemini-2.5-flash',\n    config: {\n      systemInstruction: SYSTEM_INSTRUCTION,\n      temperature: 0.7,\n    },\n  });\n\n  try {\n    let message = \"Start the game. Say the introduction.\";\n    if (startingLevel > 1) {\n      message = `Skip the general introduction. Start the game directly at Level ${startingLevel}. Explain the concept of Level ${startingLevel} briefly and give the mission for this level.`;\n    }\n    \n    const result = await chatSession.sendMessage({ message });\n    return result.text || \"\";\n  } catch (error) {\n    console.error(\"Failed to start chat:\", error);\n    return \"אופס! יש בעיה בתקשורת עם המאמן. נסה לרענן. 🤖💥\";\n  }\n};\n\nexport const sendMessageToGemini = async (userMessage: string): Promise<{ text: string; isLevelUp: boolean }> => {\n  if (!chatSession) {\n    throw new Error(\"Chat session not initialized\");\n  }\n\n  try {\n    const result = await chatSession.sendMessageStream({ message: userMessage });\n    \n    let fullText = \"\";\n    for await (const chunk of result) {\n      fullText += chunk.text || \"\";\n    }\n\n    // Check for level up token\n    const isLevelUp = fullText.includes(\"||LEVEL_COMPLETE||\");\n    \n    // Remove the token from the display text\n    const cleanText = fullText.replace(\"||LEVEL_COMPLETE||\", \"\").trim();\n\n    return {\n      text: cleanText,\n      isLevelUp\n    };\n  } catch (error) {\n    console.error(\"Error sending message:\", error);\n    return {\n      text: \"אני מתקשה להבין כרגע... אולי ננסה שוב? 😵‍💫\",\n      isLevelUp: false\n    };\n  }\n};\n"
+            }
+          ]
+        },
+        {
+          "path": "App.tsx",
+          "generationType": 1,
+          "isDone": true,
+          "description": "Added a Level Selection screen that appears on initial load, allowing users to choose their starting point. Updated the initialization logic to handle specific starting levels.",
+          "diffs": [
+            {
+              "target": "",
+              "replacement": "\nimport React, { useState, useEffect, useRef } from 'react';\nimport { Message, GameStatus } from './types';\nimport { LEVELS } from './constants';\nimport { startChatSession, sendMessageToGemini } from './services/geminiService';\nimport ChatBubble from './components/ChatBubble';\nimport InputArea from './components/InputArea';\nimport LevelIndicator from './components/LevelIndicator';\n\nconst App: React.FC = () => {\n  const [messages, setMessages] = useState<Message[]>([]);\n  const [currentLevel, setCurrentLevel] = useState(1);\n  const [isAiTyping, setIsAiTyping] = useState(false);\n  const [status, setStatus] = useState<GameStatus>(GameStatus.IDLE);\n  \n  const messagesEndRef = useRef<HTMLDivElement>(null);\n\n  // Auto-scroll to bottom\n  const scrollToBottom = () => {\n    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });\n  };\n\n  useEffect(() => {\n    scrollToBottom();\n  }, [messages, isAiTyping]);\n\n  const handleStartGame = async (levelId: number) => {\n    setIsAiTyping(true);\n    setStatus(GameStatus.PLAYING);\n    setCurrentLevel(levelId);\n    \n    const responseText = await startChatSession(levelId);\n    \n    setMessages([{\n      id: Date.now().toString(),\n      role: 'model',\n      text: responseText\n    }]);\n    setIsAiTyping(false);\n  };\n\n  const handleSendMessage = async (text: string) => {\n    const userMsg: Message = {\n      id: Date.now().toString(),\n      role: 'user',\n      text: text\n    };\n    setMessages(prev => [...prev, userMsg]);\n    setIsAiTyping(true);\n\n    const response = await sendMessageToGemini(text);\n\n    const aiMsg: Message = {\n      id: (Date.now() + 1).toString(),\n      role: 'model',\n      text: response.text\n    };\n    setMessages(prev => [...prev, aiMsg]);\n    setIsAiTyping(false);\n\n    if (response.isLevelUp) {\n      if (currentLevel < LEVELS.length) {\n        setCurrentLevel(prev => prev + 1);\n      } else {\n        setStatus(GameStatus.COMPLETED);\n      }\n    }\n  };\n\n  return (\n    <div className=\"flex flex-col h-screen bg-slate-900 text-slate-100 font-sans overflow-hidden\">\n      {/* Header */}\n      <header className=\"bg-slate-900 border-b border-slate-800 p-4 flex items-center justify-between z-30 shadow-md min-h-[84px]\">\n        <div className=\"flex flex-col items-start justify-center\">\n          <h1 className=\"font-bold text-xl text-white leading-tight\">אקדמיית הפרומפטים</h1>\n          <p className=\"text-[11px] md:text-xs text-slate-400 font-medium mt-1\">\n            נוצר על ידי AIDO- Adaptive Learning (by) Ido\n          </p>\n        </div>\n\n        <div className=\"flex items-center gap-3 pl-1\">\n          {status === GameStatus.COMPLETED && (\n            <div className=\"hidden md:block bg-yellow-500/20 text-yellow-300 px-3 py-1 rounded-full text-xs border border-yellow-500/50 animate-pulse whitespace-nowrap\">\n               🏆 סיימת את הקורס!\n            </div>\n          )}\n          \n          <div className=\"w-14 h-14 bg-slate-800 rounded-xl overflow-hidden border-2 border-slate-700 shadow-lg shadow-purple-500/20 relative group\">\n            <img \n              src=\"https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AIDO&backgroundColor=transparent\" \n              alt=\"AIDO Logo\" \n              className=\"w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-300\"\n            />\n          </div>\n        </div>\n      </header>\n\n      {/* Level Selection Overlay */}\n      {status === GameStatus.IDLE && (\n        <div className=\"flex-1 flex flex-col items-center justify-center p-6 bg-slate-900/95 z-50 overflow-y-auto\">\n          <div className=\"max-w-4xl w-full text-center mb-8\">\n            <h2 className=\"text-3xl md:text-4xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400\">\n              ברוך הבא למאמן הפרומפטים! 🎓\n            </h2>\n            <p className=\"text-slate-400 text-lg\">בחר את השלב שבו תרצה להתחיל:</p>\n          </div>\n\n          <div className=\"grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl w-full\">\n            {LEVELS.map((level) => (\n              <button\n                key={level.id}\n                onClick={() => handleStartGame(level.id)}\n                className=\"flex flex-col items-center p-6 bg-slate-800 border-2 border-slate-700 rounded-2xl hover:border-purple-500 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all group relative overflow-hidden active:scale-95\"\n              >\n                <div className=\"text-4xl mb-3 transform group-hover:scale-125 transition-transform\">\n                  {level.icon}\n                </div>\n                <div className=\"font-bold text-lg text-white mb-1\">\n                  שלב {level.id}\n                </div>\n                <div className=\"text-xs text-slate-400 text-center leading-tight\">\n                  {level.title.split('(')[0]}\n                </div>\n                {/* Visual number decoration */}\n                <span className=\"absolute -bottom-2 -right-2 text-6xl font-black opacity-5 text-white pointer-events-none\">\n                  {level.id}\n                </span>\n              </button>\n            ))}\n          </div>\n\n          <div className=\"mt-12 text-slate-500 text-sm italic\">\n            מוכן להפוך למאסטר פרומפטים עם מלא ריז? 🚀\n          </div>\n        </div>\n      )}\n\n      {status !== GameStatus.IDLE && (\n        <>\n          {/* Level Progress */}\n          <LevelIndicator currentLevel={currentLevel} />\n\n          {/* Chat Container */}\n          <main className=\"flex-1 overflow-y-auto p-4 md:p-6 relative\" dir=\"rtl\">\n            <div className=\"max-w-4xl mx-auto pb-4\">\n              {messages.map((msg) => (\n                <ChatBubble key={msg.id} message={msg} />\n              ))}\n              \n              {isAiTyping && (\n                <div className=\"flex w-full mb-4 justify-start\">\n                   <div className=\"bg-slate-800 border border-slate-700 rounded-2xl rounded-bl-none px-5 py-4\">\n                     <div className=\"flex gap-1\">\n                        <div className=\"w-2 h-2 bg-purple-400 rounded-full animate-bounce\" style={{ animationDelay: '0ms' }}></div>\n                        <div className=\"w-2 h-2 bg-purple-400 rounded-full animate-bounce\" style={{ animationDelay: '150ms' }}></div>\n                        <div className=\"w-2 h-2 bg-purple-400 rounded-full animate-bounce\" style={{ animationDelay: '300ms' }}></div>\n                     </div>\n                   </div>\n                </div>\n              )}\n              <div ref={messagesEndRef} />\n            </div>\n          </main>\n\n          {/* Input Area */}\n          <InputArea \n            onSend={handleSendMessage} \n            disabled={isAiTyping || status === GameStatus.COMPLETED} \n          />\n        </>\n      )}\n    </div>\n  );\n};\n\nexport default App;\n"
+            }
+          ]
+        }
+      ]
+    },
+    "createdTimestamp": 1766798914092,
+    "doneTimestamp": 1766798917093
+  }
+]

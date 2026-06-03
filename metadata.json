@@ -1,0 +1,8 @@
+{
+  "name": "Prompt Trainer Academy",
+  "description": "A gamified, chat-based academy where 'Ha-Meamen' teaches students how to write perfect AI prompts through 7 interactive levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
