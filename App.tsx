@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Message, GameStatus, AppStyle, StudentProfile } from './types';
 import { LEVELS, LEVEL_UP_TOKEN, SUPER_MISSIONS } from './constants';
-import { startChatSession, sendMessageToGemini } from './services/geminiService';
+import { startChatSessionStream, sendMessageToGeminiStream } from './services/geminiService';
 import ChatBubble from './components/ChatBubble';
 import InputArea from './components/InputArea';
 import LevelIndicator from './components/LevelIndicator';
@@ -21,10 +21,24 @@ const App: React.FC = () => {
   
   const [viewingLevel, setViewingLevel] = useState(1);
   const [isAiTyping, setIsAiTyping] = useState(false);
+  const [streamingText, setStreamingText] = useState<string>('');
   const [showLevelUp, setShowLevelUp] = useState(false);
   const [pendingNextLevelInfo, setPendingNextLevelInfo] = useState<string | null>(null);
   const [lastScore, setLastScore] = useState<number>(0);
   const [showHistory, setShowHistory] = useState(false);
+  const [profileToDelete, setProfileToDelete] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
+
+  const triggerToast = (message: string, type: 'success' | 'error' = 'success') => {
+    setToast({ message, type });
+  };
+
+  useEffect(() => {
+    if (toast) {
+      const timer = setTimeout(() => setToast(null), 4000);
+      return () => clearTimeout(timer);
+    }
+  }, [toast?.message, toast?.type]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -47,9 +61,6 @@ const App: React.FC = () => {
       setActiveProfile(profile);
       setViewingLevel(profile.currentLevel);
       setStatus(GameStatus.IDLE);
-      if (profile.messages.length > 0) {
-        startChatSession(profile.style, profile.currentLevel, profile.messages, profile.superMission);
-      }
     }
   }, []);
 
@@ -74,9 +85,6 @@ const App: React.FC = () => {
       setActiveProfile(existing);
       setViewingLevel(existing.currentLevel);
       setStatus(GameStatus.IDLE);
-      if (existing.messages.length > 0) {
-        startChatSession(existing.style, existing.currentLevel, existing.messages, existing.superMission);
-      }
     } else {
       setStatus(GameStatus.SETUP_NEW);
     }
@@ -110,10 +118,7 @@ const App: React.FC = () => {
     setInputSchool('');
   };
 
-  const deleteProfile = (e: React.MouseEvent, profileId: string) => {
-    e.stopPropagation();
-    if (!window.confirm("בטוח שברצונך למחוק את כל היסטוריית התלמיד? פעולה זו אינה הפיכה.")) return;
-    
+  const confirmDeleteProfile = (profileId: string) => {
     setProfiles(prev => {
       const { [profileId]: removed, ...rest } = prev;
       localStorage.setItem(DB_KEY, JSON.stringify(rest));
@@ -123,6 +128,8 @@ const App: React.FC = () => {
     if (activeProfile?.id === profileId) {
       logout();
     }
+    setProfileToDelete(null);
+    triggerToast("הפרופיל נמחק בהצלחה!", "success");
   };
 
   const exportAllData = () => {
@@ -151,9 +158,9 @@ const App: React.FC = () => {
         const mergedProfiles = { ...profiles, ...importedProfiles };
         setProfiles(mergedProfiles);
         localStorage.setItem(DB_KEY, JSON.stringify(mergedProfiles));
-        alert("הנתונים יובאו בהצלחה!");
+        triggerToast("הנתונים יובאו בהצלחה!", "success");
       } catch (err) {
-        alert("שגיאה בקריאת הקובץ. וודא שזהו קובץ גיבוי תקין.");
+        triggerToast("שגיאה בקריאת הקובץ. וודא שזהו קובץ גיבוי תקין.", "error");
       }
     };
     fileReader.readAsText(files[0]);
@@ -161,30 +168,67 @@ const App: React.FC = () => {
 
   const startLevel = async (levelId: number) => {
     if (!activeProfile) return;
-    setIsAiTyping(true);
     setStatus(GameStatus.PLAYING);
     setViewingLevel(levelId);
     setPendingNextLevelInfo(null);
 
-    const responseText = await startChatSession(activeProfile.style, levelId, activeProfile.messages, activeProfile.superMission);
-    
-    setActiveProfile(prev => prev ? ({
-      ...prev,
-      currentLevel: levelId,
-      attemptedLevels: prev.attemptedLevels.includes(levelId) ? prev.attemptedLevels : [...prev.attemptedLevels, levelId],
-      messages: [...prev.messages, { id: Date.now().toString(), role: 'model', text: responseText, level: levelId }]
-    }) : null);
+    // Filter messages belonging ONLY to this specific level series
+    const levelMessages = activeProfile.messages.filter(m => m.level === levelId);
+    const hasModelWelcome = levelMessages.some(m => m.role === 'model');
 
+    if (hasModelWelcome) {
+      // If welcoming messages already exist for this level series, just switch view
+      return;
+    }
+
+    setIsAiTyping(true);
+    setStreamingText('');
+
+    const responseText = await startChatSessionStream(
+      activeProfile.style,
+      levelId,
+      levelMessages,
+      activeProfile.superMission,
+      (_chunk, fullTextSoFar) => {
+        setStreamingText(fullTextSoFar);
+      }
+    );
+    
+    if (responseText) {
+      setActiveProfile(prev => prev ? ({
+        ...prev,
+        currentLevel: levelId,
+        attemptedLevels: prev.attemptedLevels.includes(levelId) ? prev.attemptedLevels : [...prev.attemptedLevels, levelId],
+        messages: [...prev.messages, { id: Date.now().toString(), role: 'model', text: responseText, level: levelId }]
+      }) : null);
+    }
+
+    setStreamingText('');
     setIsAiTyping(false);
   };
 
   const handleSendMessage = async (text: string) => {
     if (!activeProfile) return;
-    const userMsg: Message = { id: Date.now().toString(), role: 'user', text, level: activeProfile.currentLevel };
+    const currentLvl = activeProfile.currentLevel;
+    const userMsg: Message = { id: Date.now().toString(), role: 'user', text, level: currentLvl };
+
+    // Get current level history ONLY (uncontaminated by other levels/sessions)
+    const levelHistory = activeProfile.messages.filter(m => m.level === currentLvl);
+
     setActiveProfile(prev => prev ? ({ ...prev, messages: [...prev.messages, userMsg] }) : null);
 
     setIsAiTyping(true);
-    const response = await sendMessageToGemini(text);
+    setStreamingText('');
+
+    const response = await sendMessageToGeminiStream(
+      activeProfile.style,
+      activeProfile.superMission,
+      levelHistory,
+      text,
+      (_chunk, fullTextSoFar) => {
+        setStreamingText(fullTextSoFar);
+      }
+    );
 
     const scoreMatch = response.text.match(/ציון:\s*(\d+)/i);
     const score = scoreMatch ? parseInt(scoreMatch[1]) : 0;
@@ -204,6 +248,8 @@ const App: React.FC = () => {
         messages: [...prev.messages, { id: Date.now().toString(), role: 'model', text: response.text, level: prev.currentLevel }]
       }) : null);
     }
+
+    setStreamingText('');
     setIsAiTyping(false);
   };
 
@@ -349,7 +395,15 @@ const App: React.FC = () => {
                   </div>
                   <div className="text-[9px] text-purple-400 font-black mt-0.5">רמה {p.currentLevel}</div>
                </div>
-               <button onClick={(e) => deleteProfile(e, p.id)} className="opacity-0 group-hover:opacity-100 p-2 text-red-400 hover:bg-red-500/20 rounded-xl transition-all">🗑️</button>
+               <button 
+                 onClick={(e) => {
+                   e.stopPropagation();
+                   setProfileToDelete(p.id);
+                 }} 
+                 className="opacity-0 group-hover:opacity-100 p-2 text-red-400 hover:bg-red-500/20 rounded-xl transition-all"
+               >
+                 🗑️
+               </button>
              </div>
            ))}
         </div>
@@ -445,7 +499,7 @@ const App: React.FC = () => {
                 {activeProfile.messages.filter(m => m.level === viewingLevel).map(m => <ChatBubble key={m.id} message={m} />)}
                 
                 {isAiTyping && (
-                  <ChatBubble message={{ id: 'typing', role: 'model', text: '', level: viewingLevel, isTyping: true }} />
+                  <ChatBubble message={{ id: 'typing', role: 'model', text: streamingText, level: viewingLevel, isTyping: !streamingText }} />
                 )}
 
                 {pendingNextLevelInfo && (
@@ -487,6 +541,43 @@ const App: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {profileToDelete && (
+        <div className="fixed inset-0 z-[300] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-6" dir="rtl">
+          <div className="max-w-md w-full bg-slate-900 border border-slate-700/50 p-8 rounded-[30px] shadow-2xl text-center">
+            <div className="text-5xl mb-4">⚠️</div>
+            <h3 className="text-2xl font-black text-white mb-2 font-sans">מחיקת תלמיד</h3>
+            <p className="text-slate-300 mb-6 leading-relaxed font-sans">
+              האם אתה בטוח שברצונך למחוק את היסטוריית הלמידה של <span className="text-red-400 font-bold">{profiles[profileToDelete]?.name}</span>?
+              <br />
+              <span className="text-sm text-slate-400">פעולה זו תמחק את הציונים והשיחות שלו לצמיתות ואינה הפיכה.</span>
+            </p>
+            <div className="flex gap-4">
+              <button 
+                onClick={() => confirmDeleteProfile(profileToDelete)} 
+                className="flex-1 bg-red-600 hover:bg-red-500 py-3 rounded-xl font-bold transition-all text-white font-sans cursor-pointer active:scale-95"
+              >
+                כן, מחק
+              </button>
+              <button 
+                onClick={() => setProfileToDelete(null)} 
+                className="flex-1 bg-slate-800 hover:bg-slate-700 py-3 rounded-xl font-bold transition-all text-slate-300 border border-slate-700 font-sans cursor-pointer active:scale-95"
+              >
+                ביטול
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Floating Toast Notification */}
+      {toast && (
+        <div className={`fixed bottom-6 left-6 z-[350] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce border text-sm font-bold font-sans ${toast.type === 'success' ? 'bg-emerald-950/95 text-emerald-300 border-emerald-550' : 'bg-rose-950/95 text-rose-300 border-rose-550'}`}>
+          <span className="text-lg">{toast.type === 'success' ? '✅' : '❌'}</span>
+          <span>{toast.message}</span>
+        </div>
+      )}
     </div>
   );
 };

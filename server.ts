@@ -27,8 +27,13 @@ const getAiClient = () => {
 
 const LEVEL_UP_TOKEN = "||LEVEL_COMPLETE||";
 
-// API: Start Session
-app.post("/api/gemini/start-session", async (req, res) => {
+// API: Start Session Stream (SSE)
+app.post("/api/gemini/start-session-stream", async (req, res) => {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+
   try {
     const { style, startingLevel, history = [], superMission } = req.body;
     const ai = getAiClient();
@@ -37,6 +42,11 @@ app.post("/api/gemini/start-session", async (req, res) => {
       role: msg.role === 'user' ? 'user' : 'model',
       parts: [{ text: msg.text }]
     }));
+
+    let message = `שלום! התחל את האימון עבור משימת העל: ${superMission}. הסבר בקצרה את שלב 1 (זהות) ותן את המשימה הראשונה.`;
+    if (startingLevel > 1) {
+      message = `דלג על ההקדמה. התחל ישירות בשלב ${startingLevel} עבור משימת העל: ${superMission}.`;
+    }
 
     const chatSession = ai.chats.create({
       model: 'gemini-3.5-flash',
@@ -47,26 +57,35 @@ app.post("/api/gemini/start-session", async (req, res) => {
       history: geminiHistory
     });
 
-    let message = `שלום! התחל את האימון עבור משימת העל: ${superMission}. הסבר בקצרה את שלב 1 (זהות) ותן את המשימה הראשונה.`;
-    if (startingLevel > 1) {
-      message = `דלג על ההקדמה. התחל ישירות בשלב ${startingLevel} עבור משימת העל: ${superMission}.`;
+    const result = await chatSession.sendMessageStream({ message });
+    let fullText = "";
+
+    for await (const chunk of result) {
+      const textChunk = chunk.text || "";
+      fullText += textChunk;
+      res.write(`data: ${JSON.stringify({ chunk: textChunk })}\n\n`);
     }
 
-    const result = await chatSession.sendMessage({ message });
-    res.json({ text: result.text || "" });
+    res.write(`data: ${JSON.stringify({ done: true, fullText })}\n\n`);
+    res.end();
   } catch (error: any) {
-    console.error("Failed to start chat session on server:", error);
-    res.status(500).json({ error: error.message || "Failed to start chat session" });
+    console.error("Failed to stream start session on server:", error);
+    res.write(`data: ${JSON.stringify({ error: error.message || "Failed to start chat session" })}\n\n`);
+    res.end();
   }
 });
 
-// API: Message
-app.post("/api/gemini/message", async (req, res) => {
+// API: Message Stream (SSE)
+app.post("/api/gemini/message-stream", async (req, res) => {
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+
   try {
     const { style, superMission, history = [], message } = req.body;
     const ai = getAiClient();
 
-    // Mapping history to exclude the final user message since we pass it in sendMessageStream
     const geminiHistory: Content[] = history.map((msg: any) => ({
       role: msg.role === 'user' ? 'user' : 'model',
       parts: [{ text: msg.text }]
@@ -83,15 +102,20 @@ app.post("/api/gemini/message", async (req, res) => {
 
     const result = await chatSession.sendMessageStream({ message });
     let fullText = "";
-    for await (const chunk of result) {
-      fullText += chunk.text || "";
-    }
-    const isLevelUp = fullText.includes(LEVEL_UP_TOKEN);
 
-    res.json({ text: fullText, isLevelUp });
+    for await (const chunk of result) {
+      const textChunk = chunk.text || "";
+      fullText += textChunk;
+      res.write(`data: ${JSON.stringify({ chunk: textChunk })}\n\n`);
+    }
+
+    const isLevelUp = fullText.includes(LEVEL_UP_TOKEN);
+    res.write(`data: ${JSON.stringify({ done: true, fullText, isLevelUp })}\n\n`);
+    res.end();
   } catch (error: any) {
-    console.error("Failed to process message on server:", error);
-    res.status(500).json({ error: error.message || "Failed to process message" });
+    console.error("Failed to stream message on server:", error);
+    res.write(`data: ${JSON.stringify({ error: error.message || "Failed to process message" })}\n\n`);
+    res.end();
   }
 });
 
